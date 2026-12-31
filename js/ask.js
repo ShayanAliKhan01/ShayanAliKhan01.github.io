@@ -26,7 +26,7 @@
     [/\b(call me|call you|ring me|ring you)\b/, 'Gladly. Write to me with a time that suits you and we will set up a call.', 'mail'],
     [/\bwhy (should|would|you)\b/, 'Because my AI is already in use: OmniChatStack is live with more than 250 users, and I built a chatbot for the State Bank of Pakistan.'],
     [/\bwhere (do|are|is|you)\b(?!.*\b(study|studying|work)\b)|\b(located|location|timezone|time zone)\b/, 'I live in Karachi, Pakistan, and I am open to remote work anywhere.'],
-    [/^(so )?what (do|can) you do\b|\bwhat is your (job|role)\b/, 'I build AI that talks to people: chat agents, voice agents and automatic follow-ups. I also build the interface and the backend around it.'],
+    [/^(so )?what (do|can) you do\b|\bwhat is your (job|role)\b/, 'I build AI into products people use: chatbots, voice agents and automation. I also build the backend and the interface around it.'],
     [/\b(machine learning|ml)\b/, 'Yes. I study artificial intelligence, and I finished the Supervised Machine Learning course from DeepLearning.AI. At work I mostly build chat and voice agents.'],
     [/\b(do|did) at maaz\b|\bat (work|maaz)\b/, 'I build the AI and automation of OmniChatStack, and I built an AI chatbot for the State Bank of Pakistan.', OMNI],
     [/\bare you (an? )?(ai|bot|robot|real|human|chatgpt|llm)\b|\bis this (an? )?(ai|bot|chatgpt|llm|real)\b/, 'This box is not an AI. It picks from short answers based on my CV.'],
