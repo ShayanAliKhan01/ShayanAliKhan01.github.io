@@ -2,7 +2,7 @@
    Every section with the class "pin" stays on the screen for a while; "t" says how far it is, counted in screens (0 = it has just filled the screen). */
 (function () {
   'use strict';
-  var root = document.documentElement, calm = root.classList.contains('calm'), W = 0, H = 0, tall = false, lenis = null, born = 0;
+  var root = document.documentElement, calm = root.classList.contains('calm'), W = 0, H = 0, tall = false, lenis = null, born = 0, seen = 0;
   function $(s, e) { return (e || document).querySelector(s); }
   function $$(s, e) { return Array.prototype.slice.call((e || document).querySelectorAll(s)); }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
@@ -82,10 +82,10 @@
   var me = $('#me'), photo = $('#photo'), n1 = $('#n1'), n2 = $('#n2'), role = $('#role'), glow = $('#glow'), s1 = $('.s1'), s2 = $('.s2'), phones = $$('.phone'), row = $('#phones'), net = $$('#net span'), layers = $$('.layer'), years = $('#years'), end = $('#end'), e1 = $('#e1'), e2 = $('#e2'), lower = 0, small = .8;
 
   function hero(t, now) {
-    var wake = born ? clamp((now - born) / 1900, 0, 1) : 0, a = out(span(wake, 0, .62)), b = out(span(wake, .12, .8)), c = step(wake, .35, 1), go = step(t, .02, .72), over = step(t, .05, .9), gone = 1 - step(t, .3, .62);
+    var wake = born ? clamp((now - born) / 1900, 0, 1) : 0, a = out(span(wake, 0, .62)), b = out(span(wake, .12, .8)), c = step(wake, .35, 1), go = step(t, .02, .72), over = step(t, .05, .9), gone = 1 - step(t, .3, .62), rise = seen ? out(clamp((now - seen) / 1500, 0, 1)) : 0;
     move(n1, -go * W * .34 - px * W * .007, (1 - a) * H * .09); show(n1, a * gone);
     move(n2, go * W * .34 + px * W * .011, (1 - b) * H * .09); show(n2, b * gone);
-    move(me, over * (tall ? 0 : .235) * W + px * W * mix(.008, .003, over), (1 - a) * H * .12 + over * lower, mix(1, tall ? small : .96, over)); show(me, born ? 1 : 0);
+    move(me, over * (tall ? 0 : .235) * W + px * W * mix(.008, .003, over), (1 - rise) * H * 1.04 + over * lower, mix(1, tall ? small : .96, over)); show(me, rise ? 1 : 0);
     move(glow, over * (tall ? 0 : .235) * W, over * lower * .8, mix(1, tall ? .85 : .95, over)); show(glow, c);
     show(role, c * (1 - step(t, .03, .24))); show(field, c * (1 - .55 * over)); show(live, c * (1 - .55 * over));
     show(box, step(t, .55, .72)); var f = span(t, .66, 1.25) * (words.length + 3); words.forEach(function (w, i) { put(w, 'opacity', Math.round(mix(.16, 1, clamp((f - i) / 3, 0, 1)) * 50) / 50); });
@@ -149,8 +149,10 @@
     if (calm) { born = 1; layers.forEach(function (e) { e.classList.add('on'); }); teams.classList.add('on'); addEventListener('scroll', function () { flag(bar, 'solid', window.scrollY > H * .3); }, { passive: true }); return; }
     if (window.Lenis) lenis = new window.Lenis({ lerp: .075, wheelMultiplier: .9, smoothWheel: true });
     if (location.hash.length > 1) go(location.hash.slice(1), true);
-    var ready = Promise.all([document.fonts.load('700 40px "Stack Sans Notch"'), document.fonts.load('300 20px "Stack Sans Text"'), photo.decode ? photo.decode().catch(function () {}) : 0]);
-    Promise.race([ready, new Promise(function (r) { setTimeout(r, 1800); })]).then(function () { measure(); born = performance.now(); if (window.scrollY > H * .5) born -= 5000; });
+    /* the name waits for its fonts, the photo comes up from below as soon as it is here */
+    var fonts = Promise.all(['700 40px "Stack Sans Notch"', '500 40px "Stack Sans Notch"', '300 20px "Stack Sans Text"', '400 20px "Stack Sans Text"', '500 20px "Stack Sans Text"'].map(function (f) { return document.fonts.load(f); })).catch(function () {});
+    var named = Promise.race([fonts, new Promise(function (r) { setTimeout(r, 4000); })]).then(function () { measure(); root.classList.add('ready'); born = performance.now(); if (window.scrollY > H * .5) born -= 5000; });
+    Promise.all([named, photo.decode ? photo.decode().catch(function () {}) : 0]).then(function () { seen = performance.now(); if (window.scrollY > H * .5) seen -= 5000; });
     requestAnimationFrame(frame);
   }
   var wide = 0; addEventListener('resize', function () { // keeps the place when the window is turned
