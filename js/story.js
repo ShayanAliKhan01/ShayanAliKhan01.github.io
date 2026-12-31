@@ -138,31 +138,26 @@
     if (root.clientWidth === wide || calm) return; wide = root.clientWidth; var y = window.scrollY, p = pins.filter(function (p) { return y >= p.y && y < p.y + p.h; })[0], f = p && (y - p.y) / p.h; measure(); if (p) window.scrollTo(0, p.y + f * p.h);
   }); wide = root.clientWidth;
 
-  /* ---------- the small search over the CV ---------- */
+  /* ---------- the short answers about the CV ---------- */
 
   function answer(q, quiet) {
-    var r = window.CV.find(q), box = $('#ask-found'), list = document.createElement('ol'), note = '', names = r.unknown.filter(function (w, i, a) { return a.indexOf(w) === i; }).slice(0, 2).join(' or ');
-    box.textContent = '';
-    if (!r.lines.length) note = (names ? 'My CV does not mention ' + names + '. ' : 'I could not match that to a line in my CV. ') + 'Try other words, or ';
-    else if (names) note = 'My CV does not mention ' + names + '. These lines come closest.';
-    if (note) {
-      var p = document.createElement('p'); p.textContent = note; p.style.marginBottom = '1.2em';
-      if (!r.lines.length) { var a = document.createElement('a'); a.href = '#contact'; a.textContent = 'ask me directly'; p.appendChild(a); p.appendChild(document.createTextNode('.')); }
-      box.appendChild(p);
+    var r = window.ASK.reply(q), box = $('#ask-found'), card = document.createElement('div'), acts = document.createElement('p');
+    function add(tag, name, text) { var e = document.createElement(tag); e.className = name; e.textContent = text; card.appendChild(e); return e; }
+    add('p', 'ask-q', q); add('p', 'ask-a', r.text); acts.className = 'acts';
+    if (r.link) { var a = document.createElement('a'); a.className = 'go'; a.href = r.link[1]; a.textContent = r.link[0]; if (/^http/.test(r.link[1])) { a.target = '_blank'; a.rel = 'noopener'; } else a.setAttribute('download', ''); acts.appendChild(a); }
+    if (r.mail) { // opens an email that already holds the question
+      var m = document.createElement('a'), c = document.createElement('button'), mail = $('#copy').getAttribute('data-mail');
+      m.className = 'btn'; m.href = 'mailto:' + mail + '?subject=' + encodeURIComponent('A question from your website') + '&body=' + encodeURIComponent(q + '\n\n'); m.textContent = r.unknown ? 'Email me this question' : 'Write to me';
+      c.type = 'button'; c.className = 'go copy'; c.setAttribute('data-mail', mail); c.textContent = 'Copy my email address'; acts.appendChild(m); acts.appendChild(c);
     }
-    r.lines.forEach(function (l) {
-      var li = document.createElement('li'), b = document.createElement('blockquote'), c = document.createElement('cite');
-      l.parts.forEach(function (t) { if (t.hit) { var e = document.createElement('mark'); e.textContent = t.text; b.appendChild(e); } else b.appendChild(document.createTextNode(t.text)); });
-      c.textContent = l.from; li.appendChild(b); li.appendChild(c); list.appendChild(li);
-    });
-    if (r.lines.length) box.appendChild(list);
+    if (acts.childNodes.length) card.appendChild(acts); if (!quiet) card.className = 'new'; box.textContent = ''; box.appendChild(card);
     if (!quiet) measure();
   }
   $('#ask-form').addEventListener('submit', function (e) { e.preventDefault(); var q = $('#ask-q').value.trim(); if (q) answer(q); });
   $$('#ask-tries button').forEach(function (b) { b.addEventListener('click', function () { $('#ask-q').value = b.textContent; answer(b.textContent); }); });
 
-  $('#copy').addEventListener('click', function () {
-    var b = this, mail = b.getAttribute('data-mail'); function say(t) { b.textContent = t; setTimeout(function () { b.textContent = 'Copy my email address'; }, 2200); }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.copy'); if (!b) return; var mail = b.getAttribute('data-mail'); function say(t) { b.textContent = t; setTimeout(function () { b.textContent = 'Copy my email address'; }, 2200); }
     function pick() { var r = document.createRange(), s = getSelection(), e = $('footer p'); r.selectNodeContents(e); s.removeAllRanges(); s.addRange(r); say('Address selected'); }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(mail).then(function () { say('Copied'); }, pick); else pick();
   });

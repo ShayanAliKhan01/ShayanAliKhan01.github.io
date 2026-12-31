@@ -123,7 +123,8 @@ footer a { position: relative; transition: color .25s; } footer a:hover { color:
 .prompt:focus-within { border-color: var(--blue); box-shadow: 0 0 0 4px rgb(77 124 255 / .2); }
 .send { flex: none; display: grid; place-items: center; width: 50px; height: 50px; padding: 0; border: 0; border-radius: 11px; background: #2f62ff; color: #fff; cursor: pointer; transition: background-color .2s; } .send:hover { background: #4d7cff; }
 .ask-tries { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 16px; } .ask-tries button { padding: .42em .95em; border: 1px solid var(--line); border-radius: 9px; background: none; color: #c9d1e6; font-size: .95em; cursor: pointer; transition: border-color .2s, color .2s; } .ask-tries button:hover { border-color: var(--blue); color: #fff; }
-.ask-found { min-height: 21em; margin-top: 2.1em; } .ask-found li { padding: 0 0 1.5em; } .ask-found blockquote { margin: 0; } .ask-found mark { background: none; color: var(--light); font-weight: 500; } .ask-found cite { display: block; margin-top: .3em; font-style: normal; font-size: .9em; color: var(--soft); }
+.ask-found { min-height: 15em; margin-top: 2.4em; } .ask-q { color: var(--soft); } .ask-a { margin-top: .5em; max-width: 30em; font: 500 clamp(1.25rem, 1rem + .85vw, 1.75rem)/1.35 var(--display); letter-spacing: -.01em; } .ask-found .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 26px; margin-top: 1.5em; }
+.new { animation: come .5s cubic-bezier(.2, .7, .2, 1); } @keyframes come { from { opacity: 0; transform: translateY(12px); } } .calm .new { animation: none; }
 
 /* the end: the photo comes back */
 .contact { overflow: hidden; }
