@@ -1,4 +1,4 @@
-/* "Ask my CV": short written answers to the questions people ask before they hire someone. It is not an AI and never makes anything up.
+/* "Ask my CV": short written answers to the questions people ask about someone's work. It is not an AI and never makes anything up.
    RULES are tried from top to bottom and the first one that fits answers. When the CV changes, update the answers here too. */
 (function (root) {
   'use strict';
@@ -25,14 +25,14 @@
   var RULES = [
     [/\b(call me|call you|ring me|ring you)\b/, 'Gladly. Write to me with a time that suits you and we will set up a call.', 'mail'],
     [/\bwhy (should|would|you)\b/, 'Because my AI is already in use: OmniChatStack is live with more than 250 users, and I built a chatbot for the State Bank of Pakistan.'],
-    [/\bwhere (do|are|is|you)\b(?!.*\b(study|studying|work)\b)|\b(located|location|timezone|time zone)\b/, 'I live in Karachi, Pakistan, and I am open to remote work anywhere.'],
+    [/\bwhere (do|are|is|you)\b(?!.*\b(study|studying|work)\b)|\b(located|location|timezone|time zone)\b/, 'I live in Karachi, Pakistan.'],
     [/^(so )?what (do|can) you do\b|\bwhat is your (job|role)\b/, 'I build AI into products people use: chatbots, voice agents and automation. I also build the backend and the interface around it.'],
     [/\b(machine learning|ml)\b/, 'Yes. I study artificial intelligence, and I finished the Supervised Machine Learning course from DeepLearning.AI. At work I mostly build chat and voice agents.'],
     [/\b(do|did) at maaz\b|\bat (work|maaz)\b/, 'I build the AI and automation of OmniChatStack, and I built an AI chatbot for the State Bank of Pakistan.', OMNI],
     [/\bare you (an? )?(ai|bot|robot|real|human|chatgpt|llm)\b|\bis this (an? )?(ai|bot|chatgpt|llm|real)\b/, 'This box is not an AI. It picks from short answers based on my CV.'],
     [/\b(salary|salaries|rates?|price|pricing|cost|charge|budget|pay|compensation|ctc)\b/, 'That depends on the work. Tell me about it and I will give you a clear answer.', 'mail'],
-    [/\b(relocate|relocation|relocating|islamabad|move to)\b/, 'Yes, to Islamabad after I graduate in June 2027. Until then I am in Karachi, and open to remote work anywhere.'],
-    [/\b(remote|remotely|on ?site|hybrid|freelance|contract|abroad|overseas|international|part time|full time)\b|\bwork from home\b/, 'Yes. I am open to remote roles anywhere, and to on-site roles in Karachi.'],
+    [/\b(relocate|relocation|relocating|islamabad|move to)\b/, 'I live in Karachi, Pakistan. For anything else, write to me.', 'mail'],
+    [/\b(remote|remotely|on ?site|hybrid|freelance|contract|abroad|overseas|international|part time|full time)\b|\bwork from home\b/, 'I live in Karachi, Pakistan. If you have something in mind, write to me.', 'mail'],
     [/\b(graduate|graduated|graduating|graduation|degree|university|college|study|studying|studied|student|education|qualifications?|duet|dawood|bachelors?|bs)\b/, 'I graduate in June 2027, with a BS in Artificial Intelligence from Dawood University of Engineering & Technology in Karachi.'],
     [/\b(state bank|sbp|bank|banking|finance|fintech)\b/, 'I built an AI chatbot for the State Bank of Pakistan at Maaz Technologies. I was responsible for retrieval, the part that finds the right passage before the AI answers.'],
     [/\b(ustad|tutor|tutoring|fyp|final year project|thesis|offline|on device|edge|gemma|mobile app|android|ios|quantized|education app)\b/, 'My final-year project is Ustad, a tutor for maths and physics. Its AI model runs on the phone itself, so it works without internet.', USTAD],
@@ -52,10 +52,10 @@
     [/\b(contact|reach|e ?mail|phone|number|hire|hiring|interview|meet|talk to you|message you|available|availability|join|notice period|start)\b/, 'The best way is email. I read it myself.', 'mail'],
     [/\b(shipped|ship|built|build|made|projects?|portfolio|products?|production|launched|done|worked on)\b/, 'Two products at Maaz Technologies: OmniChatStack, live with more than 250 users, and an AI chatbot for the State Bank of Pakistan. My own project is Ustad, a tutor that works offline.', OMNI],
     [/\b(experience|years?|experienced|senior|junior|interns?|internship|career|history|jobs?|company|employer|maaz|currently|current|work|working)\b/, 'I joined Maaz Technologies as an AI intern in July 2026 and became an AI developer there in September 2026.'],
-    [/\b(city|country|karachi|pakistan|based|live in)\b/, 'I live in Karachi, Pakistan, and I am open to remote work anywhere.'],
+    [/\b(city|country|karachi|pakistan|based|live in)\b/, 'I live in Karachi, Pakistan.'],
     [/\b(skills?|stack|tech|technologies|tools?|know|programming languages?|programming|strengths?|good at|best at|speciali[sz]e|llms?|genai|generative|ai)\b/, 'I build chat agents, voice agents and automation. I mostly work with Python, JavaScript, Node.js and React.'],
     [/\b(who|yourself|introduce|about you|name|shayan)\b/, 'I am Shayan, an AI developer in Karachi. I build chat agents, voice agents and automation at Maaz Technologies.'],
-    [/^(hi+|hello|hey|salam|assalam.*|aoa|good (morning|evening|afternoon))\b/, 'Hello! Ask me about my work, my skills or where I can work.'],
+    [/^(hi+|hello|hey|salam|assalam.*|aoa|good (morning|evening|afternoon))\b/, 'Hello! Ask me about my work, my skills or my studies.'],
     [/\b(thanks?|thank you|great|nice|cool|ok|okay|bye)\b/, 'Thank you for reading. If you want to talk, write to me.', 'mail']
   ];
 
