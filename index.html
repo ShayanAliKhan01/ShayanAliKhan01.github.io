@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://shayanalikhan01.github.io/assets/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/style.css?v=4">
 <link rel="preload" href="assets/fonts/stack-sans-notch-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/stack-sans-notch-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/stack-sans-text-300.woff2" as="font" type="font/woff2" crossorigin>
@@ -58,7 +58,6 @@
   <!-- Sections with the class "pin" stay on the screen while you scroll; js/story.js moves what is in them -->
   <section class="pin hero" id="top">
     <div class="stage">
-      <canvas class="cells" id="cells" aria-hidden="true"></canvas>
       <div class="glow" id="glow" aria-hidden="true"></div>
       <p class="name" aria-hidden="true"><span class="n1" id="n1">Shayan</span> <span class="n2" id="n2">Ali Khan</span></p>
       <div class="who" id="me"><img id="photo" src="assets/img/portrait.webp" srcset="assets/img/portrait-640.webp 640w, assets/img/portrait-960.webp 960w, assets/img/portrait.webp 1296w" sizes="(max-aspect-ratio: 19/20) min(63vh, 119vw), 77vh" width="1296" height="1728" alt="Shayan Ali Khan, arms crossed, looking at you"></div>
@@ -115,7 +114,7 @@
 
   <section class="flow" id="earned">
     <div class="wrap two">
-      <div class="award"><h2>3rd place</h2><p>Vibe Coding Competition at PROCOM ’26, FAST University, against more than 30 teams.</p><p class="teams" id="teams" aria-hidden="true"></p></div>
+      <div class="award"><h2>3rd place</h2><p>Vibe Coding Competition at PROCOM ’26, FAST University, against more than 30 teams.</p></div>
       <div class="certs"><h3 class="certs-title">Certificates</h3><ul>
         <li><b>Supervised Machine Learning: Regression and Classification</b>DeepLearning.AI</li>
         <li><b>Claude Code in Action</b>Anthropic</li>
@@ -131,6 +130,8 @@
       <div>
         <h2>Ask my CV</h2>
         <p class="ask-how">Send it a question. This small search answers only with lines that are really in my CV, and nothing leaves your browser.</p>
+      </div>
+      <div>
         <form class="prompt" id="ask-form">
           <label class="hidden" for="ask-q">Your question</label>
           <input id="ask-q" type="text" autocomplete="off" maxlength="160" placeholder="Have you built a voice agent?">
@@ -145,7 +146,6 @@
         <div class="ask-found" id="ask-found" aria-live="polite"></div>
         <noscript><p>This part needs JavaScript. You can <a href="assets/Shayan-Ali-Khan-CV.pdf">read the CV</a> instead.</p></noscript>
       </div>
-      <div class="page" id="page" aria-hidden="true"></div>
     </div>
   </section>
 
@@ -173,8 +173,8 @@
 </main>
 
 <script src="js/lenis.min.js"></script>
-<script src="js/logos.js?v=3" onerror="document.documentElement.className=''"></script>
-<script src="js/ask.js?v=3" onerror="document.documentElement.className=''"></script>
-<script src="js/story.js?v=3" onerror="document.documentElement.className=''"></script>
+<script src="js/logos.js?v=4" onerror="document.documentElement.className=''"></script>
+<script src="js/ask.js?v=4" onerror="document.documentElement.className=''"></script>
+<script src="js/story.js?v=4" onerror="document.documentElement.className=''"></script>
 </body>
 </html>
