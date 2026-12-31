@@ -28,6 +28,9 @@ h3 { font: 500 1.28em/1.25 var(--display); letter-spacing: -.01em; }
 p { text-wrap: pretty; }
 b { font-weight: 500; }
 ::selection { background: var(--blue); color: #fff; }
+/* the big names, the pictures and the menu are not text to copy; paragraphs and the email address stay selectable */
+.bar, .name, .end, .who, .shots, .phones, .plan, .net, .teams, .page, .btn, button, img, canvas { -webkit-user-select: none; user-select: none; }
+img { -webkit-user-drag: none; }
 :focus-visible { outline: 2px solid var(--light); outline-offset: 4px; border-radius: 6px; }
 .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: fixed; z-index: 20; left: 12px; top: -80px; padding: 10px 16px; background: var(--ink); color: var(--bg); border-radius: 8px; }
